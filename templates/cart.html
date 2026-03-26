@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAULT_INVENTORY | TRON_OS</title>
+    <style>
+        :root { 
+            --neon-blue: #00f2ff; 
+            --neon-orange: #ff8c00;
+            --bg: #00050a; 
+            --glass: rgba(0, 242, 255, 0.05);
+            --grid: radial-gradient(circle, rgba(0, 242, 255, 0.15) 1px, transparent 1px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            background: var(--bg); 
+            background-image: var(--grid);
+            background-size: 30px 30px;
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            padding: 50px; 
+            min-height: 100vh;
+        }
+
+        /* --- DATA VAULT CONTAINER --- */
+        .box { 
+            max-width: 900px; 
+            margin: auto; 
+            background: rgba(0, 5, 10, 0.9); 
+            padding: 50px; 
+            border: 2px solid var(--neon-blue); 
+            border-radius: 0; 
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.2), inset 0 0 20px rgba(0, 242, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        /* Scanline Animation */
+        .box::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: scan 4s infinite linear;
+            opacity: 0.5;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        h1 { 
+            letter-spacing: 8px; 
+            margin-bottom: 40px; 
+            font-size: 28px; 
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--neon-blue);
+            padding-bottom: 20px;
+        }
+
+        /* --- ITEM DATA ROWS --- */
+        .row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.2); 
+            padding: 25px 0; 
+            transition: 0.3s;
+        }
+
+        .row:hover {
+            background: rgba(0, 242, 255, 0.03);
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+
+        h3 { letter-spacing: 2px; font-weight: 400; }
+        p { color: rgba(255, 255, 255, 0.5); font-size: 13px; font-family: 'Courier New', monospace; }
+
+        /* --- QUANTITY CONTROLS --- */
+        .q-btn { 
+            background: transparent; 
+            border: 1px solid var(--neon-blue); 
+            color: var(--neon-blue); 
+            padding: 8px 15px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .q-btn:hover { 
+            background: var(--neon-blue); 
+            color: black; 
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .qty-display {
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--neon-orange);
+            text-shadow: 0 0 10px var(--neon-orange);
+        }
+
+        /* --- TOTALS & PAYOUT --- */
+        .totals-section { 
+            text-align: right; 
+            margin-top: 40px; 
+            border-top: 2px solid var(--neon-blue); 
+            padding-top: 30px; 
+        }
+
+        .gst-text { color: rgba(255, 255, 255, 0.6); margin-bottom: 10px; font-size: 14px; }
+
+        .total-amount { 
+            color: var(--neon-blue); 
+            text-shadow: 0 0 20px var(--neon-blue);
+            font-size: 36px;
+            letter-spacing: 2px;
+        }
+
+        .pay-btn { 
+            background: transparent; 
+            border: 2px solid var(--neon-orange); 
+            color: var(--neon-orange); 
+            width: 100%; 
+            padding: 22px; 
+            font-size: 18px;
+            font-weight: 900; 
+            cursor: pointer; 
+            margin-top: 30px; 
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            transition: 0.4s;
+        }
+
+        .pay-btn:hover { 
+            background: var(--neon-orange); 
+            color: black; 
+            box-shadow: 0 0 30px var(--neon-orange);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover { color: var(--neon-blue); }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>LOADED_INVENTORY</h1>
+        
+        {% for item in items %}
+        <div class="row">
+            <div>
+                <h3>{{ item.name }}</h3>
+                <p>UNIT_PRICE: ₹{{ item.price|inr }}</p>
+            </div>
+            <div style="display: flex; align-items: center;">
+                <a href="/update_cart/{{ item.id }}/remove"><button class="q-btn">-</button></a>
+                <span class="qty-display">{{ item.qty }}</span>
+                <a href="/update_cart/{{ item.id }}/add"><button class="q-btn">+</button></a>
+            </div>
+            <h3 style="color: var(--neon-blue);">₹{{ item.total|inr }}</h3>
+        </div>
+        {% endfor %}
+
+        <div class="totals-section">
+            <p class="gst-text">PROTOCOL_TAX (18%): ₹{{ gst|inr }}</p>
+            <p style="font-size: 12px; letter-spacing: 1px; color: rgba(255,255,255,0.4);">FINAL_DATA_TRANSFER_VALUE:</p>
+            <h1 class="total-amount">₹{{ total|inr }}</h1>
+            
+            <a href="/checkout" style="text-decoration: none;">
+                <button class="pay-btn">EXECUTE_PAYOUT</button>
+            </a>
+            <br>
+            <a href="/" class="back-link">← RETURN_TO_GRID</a>
+        </div>
+    </div>
+</body>
+</html>

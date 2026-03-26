@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PAYMENT_GATEWAY | TRON_OS</title>
+    <style>
+        :root { 
+            --neon-blue: #00f2ff; 
+            --neon-orange: #ff8c00;
+            --bg: #00050a; 
+            --grid: radial-gradient(circle, rgba(0, 242, 255, 0.15) 1px, transparent 1px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            background: var(--bg); 
+            background-image: var(--grid);
+            background-size: 30px 30px;
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            text-align: center; 
+            padding: 80px 20px; 
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* --- SECURE PAYMENT DATA PAD --- */
+        .qr-card { 
+            background: rgba(0, 5, 10, 0.9); 
+            display: inline-flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center;
+            padding: 50px; 
+            border: 2px solid var(--neon-blue); 
+            width: 450px; 
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 242, 255, 0.2), inset 0 0 20px rgba(0, 242, 255, 0.1);
+            backdrop-filter: blur(15px);
+        }
+
+        /* Animated Scanline */
+        .qr-card::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 15px var(--neon-blue);
+            animation: scan 4s infinite linear;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-top: 30px;
+            overflow: hidden;
+            border: 5px solid white; /* Keeps QR readable */
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        img { 
+            width: 280px; 
+            height: 280px;
+            /* MAINTAINING YOUR FIX: Crops the black bar on the left */
+            object-fit: cover; 
+            object-position: 85% center; 
+            display: block;
+        }
+
+        .success-msg { 
+            color: var(--neon-blue); 
+            font-size: 26px; 
+            font-weight: 900; 
+            margin-bottom: 20px; 
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .email-text {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .instruction {
+            font-size: 13px;
+            color: white;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- RETURN LINK --- */
+        .back-link {
+            margin-top: 50px;
+            color: var(--neon-orange);
+            text-decoration: none;
+            font-weight: 900;
+            letter-spacing: 3px;
+            font-size: 13px;
+            text-transform: uppercase;
+            border: 1px solid var(--neon-orange);
+            padding: 12px 30px;
+            transition: 0.4s;
+        }
+
+        .back-link:hover {
+            background: var(--neon-orange);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-orange);
+        }
+
+        .security-tag {
+            margin-top: 40px; 
+            font-size: 10px; 
+            color: #444; 
+            letter-spacing: 2px; 
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="qr-card">
+        <div class="success-msg">ORDER_INITIATED</div>
+        
+        <p class="email-text">Verification packet sent to: <br>
+           <strong style="color:var(--neon-orange);">{{ email }}</strong>
+        </p>
+        
+        <p class="instruction">Scan Secure Uplink to Pay:</p>
+        
+        <div class="qr-container">
+            <img src="{{ url_for('static', filename='qr_code.png') }}" alt="Payment QR">
+        </div>
+        
+        <p class="security-tag">
+            [ SECURE_ENCRYPTION_LAYER_ACTIVE ]
+        </p>
+    </div>
+
+    <a href="/" class="back-link">Return to Grid</a>
+
+</body>
+</html>

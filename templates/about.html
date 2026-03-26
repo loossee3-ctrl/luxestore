@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SYSTEM_INFO | TRON_OS</title>
+    <style>
+        :root { 
+            --neon-blue: #00f2ff; 
+            --neon-orange: #ff8c00;
+            --bg: #00050a; 
+            --grid: radial-gradient(circle, rgba(0, 242, 255, 0.15) 1px, transparent 1px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            background: var(--bg); 
+            background-image: var(--grid);
+            background-size: 30px 30px;
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            overflow-x: hidden;
+        }
+
+        /* --- TRON HERO SECTION --- */
+        .about-hero { 
+            height: 50vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com'); 
+            background-size: cover; 
+            background-position: center;
+            text-align: center; 
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+        }
+
+        h1 { 
+            color: var(--neon-blue); 
+            letter-spacing: 10px; 
+            font-size: clamp(30px, 5vw, 55px); 
+            text-shadow: 0 0 20px var(--neon-blue);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-sub {
+            letter-spacing: 5px;
+            color: white;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* --- SYSTEM CONTENT --- */
+        .content { 
+            max-width: 850px; 
+            margin: 60px auto; 
+            padding: 40px; 
+            text-align: center; 
+            background: rgba(0, 5, 10, 0.8);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h2 {
+            color: var(--neon-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--neon-orange);
+        }
+
+        p { 
+            font-size: 18px; 
+            color: rgba(255, 255, 255, 0.7); 
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        strong { color: var(--neon-blue); font-weight: 700; }
+
+        /* --- DATA STATS GRID --- */
+        .stat-grid { 
+            display: flex; 
+            justify-content: space-around; 
+            margin-top: 50px; 
+            border-top: 2px solid var(--neon-blue); 
+            padding-top: 40px; 
+        }
+
+        .stat h2 { 
+            color: var(--neon-blue); 
+            margin: 0; 
+            font-size: 32px;
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .stat p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+            color: white;
+        }
+
+        /* --- RETURN PROTOCOL --- */
+        .back-link {
+            display: inline-block;
+            margin-top: 40px;
+            color: var(--neon-orange);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            border: 1px solid var(--neon-orange);
+            padding: 12px 30px;
+            transition: 0.4s;
+        }
+
+        .back-link:hover {
+            background: var(--neon-orange);
+            color: black;
+            box-shadow: 0 0 25px var(--neon-orange);
+        }
+    </style>
+</head>
+<body>
+    <div class="about-hero">
+        <div>
+            <h1>CORE_MISSION</h1>
+            <p class="hero-sub">ESTABLISHED 2026 | GRID_SECTOR: MUMBAI</p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Digital Excellence_Protocol</h2>
+        <p>At LuxeTech, we don't just sell devices; we curate the pinnacle of human engineering. Born in the heart of India's tech revolution, our marketing strategy is simple: <strong>Exclusivity.</strong> We bridge the gap between high-performance computing and aesthetic elegance.</p>
+        
+        <p>Every product in our vault undergoes a rigorous 50-point inspection to ensure it meets the standards of the modern elite. We are India's premier destination for tech connoisseurs who demand nothing less than <strong>Perfection.</strong></p>
+        
+        <div class="stat-grid">
+            <div class="stat">
+                <h2>15k+</h2>
+                <p>Identities_Linked</p>
+            </div>
+            <div class="stat">
+                <h2>24h</h2>
+                <p>System_Uptime</p>
+            </div>
+            <div class="stat">
+                <h2>100%</h2>
+                <p>Verified_Hardware</p>
+            </div>
+        </div>
+
+        <a href="/" class="back-link">← Return_to_Grid</a>
+    </div>
+</body>
+</html>
